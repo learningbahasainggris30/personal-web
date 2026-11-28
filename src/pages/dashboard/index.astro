@@ -1,0 +1,217 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+import { createServerSupabase } from "../../lib/supabase";
+import type { Experience, Project } from "../../lib/supabase";
+import { parseDateParts } from "../../lib/i18n";
+
+// Handle delete actions
+if (Astro.request.method === "POST") {
+  const formData = await Astro.request.formData();
+  const action = formData.get("action")?.toString();
+  const id = formData.get("id")?.toString();
+  const table = formData.get("table")?.toString();
+
+  if (action === "delete" && id && table) {
+    const serverSupa = createServerSupabase();
+    await serverSupa.from(table).delete().eq("id", id);
+    return Astro.redirect("/dashboard");
+  }
+}
+
+// Fetch data
+const serverSupa = createServerSupabase();
+const { data: experiences } = await serverSupa
+  .from("experiences")
+  .select("*")
+  .order("display_order", { ascending: true });
+
+const { data: projects } = await serverSupa
+  .from("projects")
+  .select("*")
+  .order("display_order", { ascending: true });
+
+const expItems: Experience[] = experiences ?? [];
+const projItems: Project[] = projects ?? [];
+---
+
+<DashboardLayout>
+  <div class="space-y-16">
+    <!-- Work Experiences Section -->
+    <section>
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="font-display text-headline-lg font-bold text-on-surface flex items-center gap-4">
+          <span class="w-12 h-1 bg-primary rounded-full"></span>
+          <span data-i18n="dash.exp.heading">Work Experiences</span>
+        </h2>
+        <a
+          href="/dashboard/experiences/new"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-md hover:scale-105 active:scale-95"
+        >
+          <span class="material-symbols-outlined text-[20px]">add</span>
+          <span data-i18n="dash.exp.add">Add Experience</span>
+        </a>
+      </div>
+
+      {
+        expItems.length > 0 ? (
+          <div class="space-y-4">
+            {expItems.map((exp) => {
+              const s = parseDateParts(exp.start_date);
+              const e = exp.end_date ? parseDateParts(exp.end_date) : null;
+              return (
+              <div class="bg-surface-container rounded-xl p-6 border border-outline-variant/10 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-display text-headline-md font-bold text-on-surface truncate"
+                    data-lang-id={exp.role_title}
+                    data-lang-en={exp.role_title_en || exp.role_title}
+                    data-auto-translate={exp.role_title_en ? undefined : "en"}
+                  >
+                    {exp.role_title}
+                  </h3>
+                  <p class="text-primary font-label-md text-label-md mt-1"
+                    data-lang-id={`${exp.company}${exp.location ? ` • ${exp.location}` : ''}`}
+                    data-lang-en={`${exp.company_en || exp.company}${exp.location ? ` • ${exp.location_en || exp.location}` : ''}`}
+                  >
+                    {exp.company}
+                    {exp.location && ` • ${exp.location}`}
+                  </p>
+                  <p class="text-on-surface-variant text-sm mt-1">
+                    <span data-i18n={`month.${s.month}`}>{s.monthLabel}</span> {s.year} — {e ? <Fragment><span data-i18n={`month.${e.month}`}>{e.monthLabel}</span> {e.year}</Fragment> : <span data-i18n="exp.present">Present</span>}
+                  </p>
+                  {exp.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-1 mt-2">
+                      {exp.tags.map((tag) => (
+                        <span class="px-2 py-0.5 bg-surface text-on-surface-variant rounded-full font-code text-xs border border-outline-variant/20">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <a
+                    href={`/dashboard/experiences/${exp.id}/edit`}
+                    class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-surface-container-high text-on-surface hover:text-primary hover:bg-surface-bright transition-colors font-label-md text-label-md border border-outline-variant/20"
+                  >
+                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                    <span data-i18n="dash.edit">Edit</span>
+                  </a>
+                  <form method="POST" onsubmit="return confirm(document.documentElement.lang === 'id' ? 'Hapus pengalaman ini?' : 'Delete this experience?')">
+                    <input type="hidden" name="action" value="delete" />
+                    <input type="hidden" name="table" value="experiences" />
+                    <input type="hidden" name="id" value={exp.id} />
+                    <button
+                      type="submit"
+                      class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-error-container/20 text-error hover:bg-error-container/40 transition-colors font-label-md text-label-md border border-error/20"
+                    >
+                      <span class="material-symbols-outlined text-[18px]">delete</span>
+                      <span data-i18n="dash.delete">Delete</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="bg-surface-container rounded-xl p-12 border border-outline-variant/10 text-center">
+            <p class="text-on-surface-variant mb-4" data-i18n="dash.exp.empty">No work experiences yet.</p>
+            <a href="/dashboard/experiences/new" class="text-primary hover:text-primary-container transition-colors font-label-md text-label-md" data-i18n="dash.exp.addFirst">
+              + Add your first experience
+            </a>
+          </div>
+        )
+      }
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section>
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="font-display text-headline-lg font-bold text-on-surface flex items-center gap-4">
+          <span class="w-12 h-1 bg-primary rounded-full"></span>
+          <span data-i18n="dash.proj.heading">Featured Projects</span>
+        </h2>
+        <a
+          href="/dashboard/projects/new"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-md hover:scale-105 active:scale-95"
+        >
+          <span class="material-symbols-outlined text-[20px]">add</span>
+          <span data-i18n="dash.proj.add">Add Project</span>
+        </a>
+      </div>
+
+      {
+        projItems.length > 0 ? (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {projItems.map((proj) => (
+              <div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/10 card-shadow">
+                {proj.image_url && (
+                  <div class="h-40 overflow-hidden bg-surface-variant">
+                    <img
+                      alt={proj.title}
+                      class="w-full h-full object-cover"
+                      src={proj.image_url}
+                    />
+                  </div>
+                )}
+                <div class="p-6">
+                  <h3 class="font-display text-headline-md font-bold text-on-surface mb-2"
+                    data-lang-id={proj.title}
+                    data-lang-en={proj.title_en || proj.title}
+                    data-auto-translate={proj.title_en ? undefined : "en"}
+                  >
+                    {proj.title}
+                  </h3>
+                  <p class="text-on-surface-variant text-sm mb-4 line-clamp-2"
+                    data-lang-id={proj.description}
+                    data-lang-en={proj.description_en || proj.description}
+                    data-auto-translate={proj.description_en ? undefined : "en"}
+                  >
+                    {proj.description}
+                  </p>
+                  {proj.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-1 mb-4">
+                      {proj.tags.map((tag) => (
+                        <span class="px-2 py-0.5 bg-surface text-on-surface-variant rounded-full font-code text-xs border border-outline-variant/20">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div class="flex items-center gap-2">
+                    <a
+                      href={`/dashboard/projects/${proj.id}/edit`}
+                      class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-surface-container-high text-on-surface hover:text-primary hover:bg-surface-bright transition-colors font-label-md text-label-md border border-outline-variant/20"
+                    >
+                      <span class="material-symbols-outlined text-[18px]">edit</span>
+                      <span data-i18n="dash.edit">Edit</span>
+                    </a>
+                    <form method="POST" onsubmit="return confirm(document.documentElement.lang === 'id' ? 'Hapus proyek ini?' : 'Delete this project?')">
+                      <input type="hidden" name="action" value="delete" />
+                      <input type="hidden" name="table" value="projects" />
+                      <input type="hidden" name="id" value={proj.id} />
+                      <button
+                        type="submit"
+                        class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-error-container/20 text-error hover:bg-error-container/40 transition-colors font-label-md text-label-md border border-error/20"
+                      >
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                        <span data-i18n="dash.delete">Delete</span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="bg-surface-container rounded-xl p-12 border border-outline-variant/10 text-center">
+            <p class="text-on-surface-variant mb-4" data-i18n="dash.proj.empty">No projects yet.</p>
+            <a href="/dashboard/projects/new" class="text-primary hover:text-primary-container transition-colors font-label-md text-label-md" data-i18n="dash.proj.addFirst">
+              + Add your first project
+            </a>
+          </div>
+        )
+      }
+    </section>
+  </div>
+</DashboardLayout>

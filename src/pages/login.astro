@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { supabase } from "../lib/supabase";
+import { getUser } from "../lib/auth";
+
+// If already logged in, redirect to dashboard
+const user = await getUser(Astro.cookies);
+if (user) {
+  return Astro.redirect("/dashboard");
+}
+
+// Handle form submission
+let errorMessage = "";
+
+if (Astro.request.method === "POST") {
+  const formData = await Astro.request.formData();
+  const email = formData.get("email")?.toString() ?? "";
+  const password = formData.get("password")?.toString() ?? "";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  if (error) {
+    errorMessage = error.message;
+  } else if (data.session) {
+    // Set auth cookies
+    Astro.cookies.set("sb-access-token", data.session.access_token, {
+      path: "/",
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    Astro.cookies.set("sb-refresh-token", data.session.refresh_token, {
+      path: "/",
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+
+    return Astro.redirect("/dashboard");
+  }
+}
+---
+
+<BaseLayout title="Login — Haris Bagoes">
+  <div class="min-h-screen flex items-center justify-center px-margin-mobile">
+    <div class="w-full max-w-md">
+      <!-- Top row: Back link + Language toggle -->
+      <div class="flex items-center justify-between mb-8">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md"
+        >
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span data-i18n="login.back">Back to site</span>
+        </a>
+        <button
+          type="button"
+          data-lang-toggle
+          aria-label="Switch Language"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/20 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-200 text-label-md cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-[18px]">language</span>
+          <span data-lang-label>EN</span>
+        </button>
+      </div>
+
+      <!-- Login card -->
+      <div class="glass-panel rounded-xl p-8 card-shadow">
+        <div class="text-center mb-8">
+          <h1 class="font-display text-headline-lg font-bold text-on-surface mb-2" data-i18n="login.heading">
+            Welcome back
+          </h1>
+          <p class="text-on-surface-variant text-body-md" data-i18n="login.subtitle">
+            Sign in to access the dashboard
+          </p>
+        </div>
+
+        {
+          errorMessage && (
+            <div class="mb-6 p-4 rounded-xl bg-error-container/20 border border-error/30 text-error text-sm">
+              {errorMessage}
+            </div>
+          )
+        }
+
+        <form method="POST" class="space-y-6">
+          <div>
+            <label for="email" class="block font-label-md text-label-md text-on-surface-variant mb-2" data-i18n="login.email">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline-variant/30 text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+              placeholder="admin@example.com"
+            />
+          </div>
+
+          <div>
+            <label for="password" class="block font-label-md text-label-md text-on-surface-variant mb-2" data-i18n="login.password">
+              Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                class="w-full pl-4 pr-12 py-3 rounded-xl bg-surface-container border border-outline-variant/30 text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+                placeholder="••••••••"
+              />
+              <button
+                type="button"
+                id="togglePassword"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors p-1 flex items-center justify-center rounded-lg focus:outline-none"
+                aria-label="Toggle password visibility"
+              >
+                <span id="eyeIcon" class="material-symbols-outlined text-[20px] select-none">
+                  visibility
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-md active:scale-[0.98]"
+          >
+            <span data-i18n="login.submit">Sign In</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password") as HTMLInputElement | null;
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (toggleBtn && passwordInput && eyeIcon) {
+      toggleBtn.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        eyeIcon.textContent = isPassword ? "visibility_off" : "visibility";
+      });
+    }
+  </script>
+</BaseLayout>

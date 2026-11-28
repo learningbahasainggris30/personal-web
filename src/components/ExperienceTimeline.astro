@@ -1,0 +1,35 @@
+---
+import { supabase } from "../lib/supabase";
+import type { Experience } from "../lib/supabase";
+import ExperienceCard from "./ExperienceCard.astro";
+
+// Fetch experiences ordered by display_order, then start_date desc
+const { data: experiences } = await supabase
+  .from("experiences")
+  .select("*")
+  .order("display_order", { ascending: true })
+  .order("start_date", { ascending: false });
+
+const items: Experience[] = experiences ?? [];
+---
+
+<section class="py-section-gap" id="experience">
+  <h2 class="font-display text-headline-lg font-bold text-on-surface mb-12 flex items-center gap-4">
+    <span class="w-12 h-1 bg-primary rounded-full"></span>
+    <span data-i18n="exp.heading">Work Experience</span>
+  </h2>
+
+  {
+    items.length > 0 ? (
+      <div class="relative ml-4 md:ml-8 border-l-2 border-outline-variant/30 space-y-12 pb-8">
+        {items.map((exp) => (
+          <ExperienceCard experience={exp} />
+        ))}
+      </div>
+    ) : (
+      <p class="text-on-surface-variant text-center py-12" data-i18n="exp.empty">
+        No work experience entries yet.
+      </p>
+    )
+  }
+</section>

@@ -1,0 +1,94 @@
+---
+import type { Experience } from "../lib/supabase";
+import { parseDateParts } from "../lib/i18n";
+
+interface Props {
+  experience: Experience;
+}
+
+const { experience } = Astro.props;
+
+const startParsed = parseDateParts(experience.start_date);
+const endParsed = experience.end_date ? parseDateParts(experience.end_date) : null;
+const isPresent = !experience.end_date;
+
+const hasBullets = experience.bullet_points && experience.bullet_points.length > 0;
+---
+
+<div class="relative pl-8 md:pl-12 group">
+  <!-- Timeline dot -->
+  <div class="absolute w-4 h-4 bg-surface-variant rounded-full -left-[9px] top-1.5 ring-4 ring-background border-2 border-outline-variant group-hover:bg-primary transition-colors duration-300" />
+
+  <!-- Card -->
+  <div
+    class="p-6 md:p-8 rounded-xl card-shadow transition-all hover:-translate-y-1 relative overflow-hidden bg-surface-container border border-outline-variant/10 hover:border-primary/30"
+  >
+
+    <!-- Header: title + date -->
+    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+      <div>
+        <h3 class="font-display text-headline-md font-bold text-on-surface"
+          data-lang-id={experience.role_title}
+          data-lang-en={experience.role_title_en || experience.role_title}
+          data-auto-translate={experience.role_title_en ? undefined : "en"}
+        >
+          {experience.role_title}
+        </h3>
+        <div class="font-label-md text-label-md text-primary mt-1"
+          data-lang-id={`${experience.company}${experience.location ? ` • ${experience.location}` : ''}`}
+          data-lang-en={`${experience.company_en || experience.company}${experience.location ? ` • ${experience.location_en || experience.location}` : ''}`}
+        >
+          {experience.company}
+          {experience.location && ` • ${experience.location}`}
+        </div>
+      </div>
+      <span
+        class="inline-block self-start whitespace-nowrap px-3 py-1 rounded-full font-code text-code border border-outline-variant/20 bg-surface text-on-surface-variant"
+      >
+        <span data-i18n={`month.${startParsed.month}`}>{startParsed.monthLabel}</span>{" "}
+        {startParsed.year} — {isPresent ? <span data-i18n="exp.present">Present</span> : <Fragment><span data-i18n={`month.${endParsed!.month}`}>{endParsed!.monthLabel}</span>{" "}{endParsed!.year}</Fragment>}
+      </span>
+    </div>
+
+    <!-- Description or bullet points -->
+    {
+      hasBullets ? (
+        <ul class="text-on-surface-variant mb-6 leading-relaxed list-disc list-inside space-y-1 text-body-md">
+          {experience.bullet_points.map((point, idx) => {
+            const pointEn = experience.bullet_points_en?.[idx];
+            return (
+              <li
+                data-lang-id={point}
+                data-lang-en={pointEn || point}
+                data-auto-translate={pointEn ? undefined : "en"}
+              >{point}</li>
+            );
+          })}
+        </ul>
+      ) : experience.description ? (
+        <p class="text-on-surface-variant mb-6 leading-relaxed"
+          data-lang-id={experience.description}
+          data-lang-en={experience.description_en || experience.description}
+          data-auto-translate={experience.description_en ? undefined : "en"}
+        >
+          {experience.description}
+        </p>
+      ) : null
+    }
+
+    <!-- Tags -->
+    {
+      experience.tags.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {experience.tags.map((tag) => (
+            <span
+              class="px-3 py-1 rounded-full font-code text-code border bg-surface text-on-surface-variant border-outline-variant/20"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>

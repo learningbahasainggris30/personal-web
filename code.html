@@ -1,0 +1,391 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Haris Bagoes - Software Engineer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#0b1326",
+                      "on-error-container": "#ffdad6",
+                      "on-surface": "#dae2fd",
+                      "surface-dim": "#0b1326",
+                      "on-secondary": "#213145",
+                      "surface-container-low": "#131b2e",
+                      "tertiary": "#ffb786",
+                      "error": "#ffb4ab",
+                      "inverse-on-surface": "#283044",
+                      "primary-container": "#4d8eff",
+                      "outline": "#8c909f",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "primary-fixed": "#d8e2ff",
+                      "secondary": "#b7c8e1",
+                      "surface-container-high": "#222a3d",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-secondary-container": "#a9bad3",
+                      "on-primary-fixed": "#001a42",
+                      "inverse-primary": "#005ac2",
+                      "secondary-container": "#3a4a5f",
+                      "background": "#0b1326",
+                      "surface-variant": "#2d3449",
+                      "tertiary-container": "#df7412",
+                      "primary": "#adc6ff",
+                      "on-tertiary-fixed": "#311400",
+                      "outline-variant": "#424754",
+                      "on-surface-variant": "#c2c6d6",
+                      "inverse-surface": "#dae2fd",
+                      "on-error": "#690005",
+                      "surface-container-lowest": "#060e20",
+                      "on-primary-fixed-variant": "#004395",
+                      "surface-tint": "#adc6ff",
+                      "secondary-fixed": "#d3e4fe",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-tertiary": "#502400",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "error-container": "#93000a",
+                      "surface-container": "#171f33",
+                      "surface-container-highest": "#2d3449",
+                      "surface-bright": "#31394d",
+                      "on-background": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-container": "#461f00",
+                      "on-primary": "#002e6a",
+                      "on-primary-container": "#00285d",
+                      "tertiary-fixed": "#ffdcc6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1200px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "section-gap": "96px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "code": [
+                              "monospace"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .ambient-glow {
+            box-shadow: 0 0 40px -10px theme('colors.primary');
+        }
+
+        .glass-panel {
+            background: rgba(11, 19, 38, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 144, 159, 0.2);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased font-body-md text-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Component -->
+
+<header id="navbar" class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 transition-all duration-300 hidden md:block"><div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter h-16 flex items-center gap-12"><nav class="hidden md:flex items-center gap-8 font-label-md text-label-md ml-auto"><a href="#home" class="text-primary hover:text-primary transition-colors">Home</a><a href="#about" class="text-on-surface-variant hover:text-primary transition-colors">About</a><a href="#experience" class="text-on-surface-variant hover:text-primary transition-colors">Portfolio</a><a href="#projects" class="text-on-surface-variant hover:text-primary transition-colors">Projects</a><a href="#contact" class="text-on-surface-variant hover:text-primary transition-colors">Contact</a><div class="flex items-center gap-2 pl-4 border-l border-outline-variant/20"><button aria-label="Switch Language" class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-label-md"><span class="material-symbols-outlined text-[18px]">language</span><span class="">EN</span></button></div><a href="#projects" class="text-on-surface-variant hover:text-primary transition-colors">Dashboard</a></nav></div></header><main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pb-section-gap pt-4">
+<!-- Hero Section -->
+<section class="flex flex-col-reverse md:flex-row items-center justify-between gap-12 py-16 md:py-24" id="home">
+<div class="flex-1 space-y-6"><div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container/10 border border-primary/20 text-primary font-label-md text-label-md"><span class="relative flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span></span>Available for new opportunities</div><h1 class="font-display text-display text-on-surface md:text-display font-bold leading-tight">Intuitive Web<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">Experiences</span></h1><p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Hello, I am Harisbagoesst — a Frontend Web Developer specializing in complex, data-driven applications, with a dedicated focus on Frontend WebGIS integration and spatial data visualization. Experienced in architecting high-performance management dashboards, interactive charting, and scalable enterprise portals that bridge rigorous technical requirements with intuitive user interfaces.</p><div class="flex items-center gap-4 text-[24px] text-primary pt-2"><a href="#" aria-label="LinkedIn" class="hover:scale-110 text-[#4d8eff] transition-transform"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg></a><a href="#" aria-label="GitHub" class="hover:scale-110 text-[#4d8eff] transition-transform"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg></a><a href="#" aria-label="Email" class="hover:scale-110 text-[#4d8eff] transition-transform"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg></a></div><div class="pt-2"><a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#4d8eff] text-white font-semibold text-sm shadow-md hover:brightness-110 transition-all active:scale-95" href="#"><span class="material-symbols-outlined text-[20px]">download</span>Download Resume</a></div></div>
+<div class="relative flex-shrink-0">
+<div class="absolute inset-0 rounded-full ambient-glow bg-primary/20 blur-2xl"></div>
+<img alt="Haris Bagoes Portrait" class="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-primary/30 z-10 shadow-2xl transition-transform hover:scale-105 duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB95FyOKtTSyYXLb7jbNORH8-ANJTDbn4UFXF6MfVHcSeII-kl-FovdYKw1_0swwBbfG-G1Tr5IzJHJuE19LtJRupm5PIjsHswZ4bnzkg56Lfb0aJhn5AXwdxPLTuQ7rLFm1x_Pr3BmVm-q3NPOQzsrJWNHsQIDvIBagLzyJX-nfERnaVNAxq0c126BugZu02nAl9T9DC0HsuD0AJcR08NrOYrmQguHTEXvqzKnGFJPUlh6IB_FEb0Sag">
+</div>
+</section>
+<!-- Work Experience Timeline -->
+<section class="py-section-gap" id="experience">
+<h2 class="font-display text-headline-lg font-bold text-on-surface mb-12 flex items-center gap-4">
+<span class="w-12 h-1 bg-primary rounded-full"></span>
+                Work Experience
+            </h2>
+<div class="relative ml-4 md:ml-8 border-l-2 border-outline-variant/30 space-y-12 pb-8">
+<!-- Role 1 -->
+<div class="relative pl-8 md:pl-12 group">
+<div class="absolute w-4 h-4 bg-primary rounded-full -left-[9px] top-1.5 ring-4 ring-background group-hover:scale-125 transition-transform duration-300"></div>
+<div class="glass-panel p-6 md:p-8 rounded-xl card-shadow transition-all hover:-translate-y-1 hover:border-primary/50 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+<div>
+<h3 class="font-display text-headline-md font-bold text-on-surface">Senior Software Engineer</h3>
+<div class="font-label-md text-label-md text-primary mt-1">TechCorp</div>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-code text-code border border-outline-variant/20">1 Otc 2021 — Present
+                            </span>
+</div>
+<p class="text-on-surface-variant mb-6 leading-relaxed">
+                            Lead a team of 5, migrated legacy systems to microservices, improved performance by 40%. Directed the architectural redesign of core services utilizing event-driven paradigms.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-code text-code border border-primary/20">React</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-code text-code border border-primary/20">AWS</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-code text-code border border-primary/20">TypeScript</span>
+</div>
+</div>
+</div>
+<!-- Role 2 -->
+<div class="relative pl-8 md:pl-12 group"><div class="absolute w-4 h-4 bg-surface-variant rounded-full -left-[9px] top-1.5 ring-4 ring-background border-2 border-outline-variant group-hover:bg-primary transition-colors duration-300"></div><div class="bg-surface-container p-6 md:p-8 rounded-xl card-shadow border border-outline-variant/10 transition-all hover:-translate-y-1 hover:border-primary/30"><div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2"><div><h3 class="font-display text-headline-md font-bold text-on-surface">At Your Service Agent</h3><div class="font-label-md text-label-md text-primary mt-1">Marriott International ( 5 Star Hotel ) • Yogyakarta, Indonesia</div></div><span class="inline-flex items-center px-3 py-1 rounded-full bg-surface text-on-surface-variant font-code text-code border border-outline-variant/20">Sep 2022 – April 2024</span></div><ul class="text-on-surface-variant mb-6 leading-relaxed list-disc list-inside space-y-1 text-body-md"><li class="">Handle guest requests, questions, and concerns via phone, email, chat, and mobile devices.</li><li class="">Welcome and assist guests, anticipate needs, and ensure guests with disabilities are accommodated.</li><li class="">Communicate effectively and courteously, develop positive relationships, and support team goals.</li><li class="">Maintain quality standards, verify information accurately, and perform physical tasks as required.</li><li class="">Handling Guest complaints and resolving them through a call if needed.</li><li class="">Fulfill other duties as assigned by supervisors.</li></ul><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">Customer Relations</span><span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">Communication</span><span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">Hospitality Services</span><span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">Issue Resolution</span></div></div></div><div class="relative pl-8 md:pl-12 group">
+<div class="absolute w-4 h-4 bg-surface-variant rounded-full -left-[9px] top-1.5 ring-4 ring-background border-2 border-outline-variant group-hover:bg-primary transition-colors duration-300"></div>
+<div class="bg-surface-container p-6 md:p-8 rounded-xl card-shadow border border-outline-variant/10 transition-all hover:-translate-y-1 hover:border-primary/30">
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+<div>
+<h3 class="font-display text-headline-md font-bold text-on-surface">Full Stack Developer</h3>
+<div class="font-label-md text-label-md text-primary mt-1">WebFlow Solutions</div>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface text-on-surface-variant font-code text-code border border-outline-variant/20">1 Jan 2018 — 31 Nov 2021
+                            </span>
+</div>
+<p class="text-on-surface-variant mb-6 leading-relaxed">
+                            Developed e-commerce platforms, integrated payment gateways, optimized SEO. Collaborated closely with design teams to implement pixel-perfect user interfaces and smooth state management.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">Next.js</span>
+<span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">PostgreSQL</span>
+<span class="px-3 py-1 bg-surface text-on-surface-variant rounded-full font-code text-code border border-outline-variant/20">Node.js</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects -->
+<section class="py-section-gap relative" id="projects">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-display text-headline-lg font-bold text-on-surface flex items-center gap-4">
+<span class="w-12 h-1 bg-primary rounded-full"></span>
+                    Featured Projects
+                </h2>
+<!-- Admin Floating Action Button -->
+<button class="fixed md:static bottom-8 right-8 z-40 w-14 h-14 md:w-auto md:h-auto md:px-6 md:py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center justify-center gap-2 shadow-lg hover:bg-primary transition-colors hover:scale-105 group" title="Admin: Add Project">
+<span class="material-symbols-outlined transition-transform group-hover:rotate-90">add</span>
+<span class="hidden md:inline">Add Project</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Project 1 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden border border-outline-variant/10 card-shadow transition-all hover:-translate-y-2 hover:shadow-2xl relative">
+<!-- Admin Controls Overlay -->
+<div class="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-full bg-surface/80 backdrop-blur text-on-surface hover:text-primary shadow-sm border border-outline-variant/20"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-2 rounded-full bg-surface/80 backdrop-blur text-error hover:text-error-container shadow-sm border border-outline-variant/20"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+<div class="relative h-64 overflow-hidden bg-surface-variant">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+<img alt="Aether Dashboard Preview" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-fFzc4GY4SFQaBO5Y_A_22cD0dqxa_C-7mjIY0iDosL3ojJzzG2dn3cdi-KmBImjCtSAxz5Z4noACrOSDAXrydbZIiNdzAA6i1VE-ZDDcD-uA18V46ISoKWA68QKWwJdAEPlJR-yBIYkE2vGK_m0DQY-0AEWuzJyvG17AZco9t2IVnhy8vKfjdtYDTv1Uz3GVG5X8s7iCt5iTZM0xMo46VDfVWPjnG_18h0T5y_kLTztgxXoj_f4Z8g">
+</div>
+<div class="p-6 md:p-8 relative">
+<h3 class="font-display text-headline-md font-bold text-on-surface mb-3 group-hover:text-primary transition-colors">Aether Dashboard</h3>
+<p class="text-on-surface-variant mb-6 line-clamp-2">
+                            SaaS analytics platform providing real-time insights and data visualization for enterprise clients. Built with a focus on performance and responsive design.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs font-code text-on-surface-variant/70 border border-outline-variant/20 px-2 py-1 rounded">React</span>
+<span class="text-xs font-code text-on-surface-variant/70 border border-outline-variant/20 px-2 py-1 rounded">Tailwind</span>
+<span class="text-xs font-code text-on-surface-variant/70 border border-outline-variant/20 px-2 py-1 rounded">Chart.js</span>
+</div>
+<div class="flex gap-4 border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span> Live Demo
+                            </a>
+<a class="flex items-center gap-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">code</span> Source
+                            </a>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden border border-outline-variant/10 card-shadow transition-all hover:-translate-y-2 hover:shadow-2xl relative">
+<!-- Admin Controls Overlay -->
+<div class="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-full bg-surface/80 backdrop-blur text-on-surface hover:text-primary shadow-sm border border-outline-variant/20"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-2 rounded-full bg-surface/80 backdrop-blur text-error hover:text-error-container shadow-sm border border-outline-variant/20"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+<div class="relative h-64 overflow-hidden bg-surface-variant">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+<img alt="Aura E-Commerce Preview" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArRqOwmsymVxwAHWLZlKAwfvFlyqwytq3jTi8GfBU5Ylpd4g7u4OCBSEulwGjyon2_Qe5kif1Y59lFh7FoBeMmVhnhVy1EOM0Gs5ovJBndoczjqUQ6UpV7axTUOQ1VdUSL7FJbrk59dne7UtPaNrS-X4dyTDdhMKyjjRmcCzfVWqtu0DHCM818lRLtW-bgOMD2_zQQ6alKaYy3Ok9wTCg55-Imz3zu5WevZF6dq0C2JCbUeS-iWVZa4Q">
+</div>
+<div class="p-6 md:p-8 relative">
+<h3 class="font-display text-headline-md font-bold text-on-surface mb-3 group-hover:text-primary transition-colors">Aura E-Commerce</h3>
+<p class="text-on-surface-variant mb-6 line-clamp-2">
+                            A minimalist shopping experience prioritizing fast load times and seamless checkout flows. Integrated with headless CMS and payment APIs.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs font-code text-on-surface-variant/70 border border-outline-variant/20 px-2 py-1 rounded">Vue</span>
+<span class="text-xs font-code text-on-surface-variant/70 border border-outline-variant/20 px-2 py-1 rounded">Shopify API</span>
+<span class="text-xs font-code text-on-surface-variant/70 border border-outline-variant/20 px-2 py-1 rounded">Firebase</span>
+</div>
+<div class="flex gap-4 border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span> Live Demo
+                            </a>
+<a class="flex items-center gap-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">code</span> Source
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="w-full py-12 bg-surface-container dark:bg-surface-container border-t border-outline-variant/10 font-label-md text-label-md pb-24">
+<div class="flex flex-col md:flex-row justify-between items-center gap-base px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+<div class="mb-4 md:mb-0 text-center md:text-left">
+<div class="font-display text-body-lg font-bold text-on-surface mb-1">Haris Bagoes</div>
+<div class="text-on-surface-variant font-body-md text-sm">© 2024 Haris Bagoes. Built with precision.</div>
+</div>
+<div class="flex flex-wrap justify-center gap-6 text-on-surface-variant">
+<a class="hover:text-tertiary transition-colors transition-opacity hover:opacity-80" href="#">Privacy Policy</a>
+<a class="hover:text-tertiary transition-colors transition-opacity hover:opacity-80" href="#">Terms of Service</a>
+<a class="hover:text-tertiary transition-colors transition-opacity hover:opacity-80" href="#">Email Me</a>
+</div>
+<div class="flex gap-4 mt-4 md:mt-0">
+<a aria-label="GitHub" class="text-on-surface-variant hover:text-primary transition-colors hover:-translate-y-1 transform" href="#">
+
+</a>
+<a aria-label="LinkedIn" class="text-on-surface-variant hover:text-primary transition-colors hover:-translate-y-1 transform" href="#">
+
+</a>
+<div class="flex items-center gap-2 font-medium text-sm text-on-surface"><span class="text-on-surface-variant">Theme</span><button aria-label="Toggle Theme" class="relative inline-flex items-center h-7 w-14 rounded-full bg-[#00285d] border border-primary/30 p-0.5 cursor-pointer transition-colors focus:outline-none" onclick="document.documentElement.classList.toggle('dark')"><span class="flex items-center justify-center w-6 h-6 text-on-surface-variant/80 pl-1"><span class="material-symbols-outlined text-[16px]">dark_mode</span></span><span class="flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#005ac2] shadow-md ml-auto transition-transform"><span class="material-symbols-outlined text-[16px]">light_mode</span></span></button></div></div>
+</div>
+</footer>
+<script>
+        // Simple script to handle navbar styling on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('py-4', 'py-2'); // If padding changes were added
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('py-2', 'py-4');
+            }
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-surface/90 backdrop-blur-md border border-outline-variant/30 shadow-2xl rounded-full px-6 py-2 flex items-center gap-6 md:hidden"><a href="#home" class="flex flex-col items-center gap-1 text-primary hover:text-primary transition-colors text-center"><span class="material-symbols-outlined text-[20px]">explore</span><span class="text-[11px] font-medium leading-none">Home</span></a><a href="#about" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-center"><span class="material-symbols-outlined text-[20px]">badge</span><span class="text-[11px] font-medium leading-none">About</span></a><a href="#projects" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-center"><span class="material-symbols-outlined text-[20px]">rocket_launch</span><span class="text-[11px] font-medium leading-none">Projects</span></a><a href="#contact" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-center"><span class="material-symbols-outlined text-[20px]">share</span><span class="text-[11px] font-medium leading-none">Contact</span></a><a href="#projects" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-center"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="text-[11px] font-medium leading-none">Dashboard</span></a></nav>
+
+
+
+
+
+
+
+<div class="fixed top-4 right-4 z-50 md:hidden bg-surface/90 backdrop-blur-md border border-outline-variant/30 shadow-2xl rounded-full px-3 py-1.5 flex items-center gap-1.5 text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">language</span><span class="text-[12px] font-medium">EN</span></div></body></html>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Dashboard — Haris Bagoes" } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="min-h-screen bg-background">
+    <!-- Dashboard Top Nav -->
+    <header
+      class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/10"
+    >
+      <div
+        class="max-w-container-max mx-auto px-margin-mobile md:px-gutter h-16 flex items-center justify-between"
+      >
+        <a href="/dashboard" class="font-display text-body-lg font-bold text-on-surface" data-i18n="dash.title">
+          Dashboard
+        </a>
+        <nav class="flex items-center gap-4 md:gap-6 font-label-md text-label-md">
+          <a href="/dashboard" class="text-on-surface-variant hover:text-primary transition-colors" data-i18n="dash.overview">
+            Overview
+          </a>
+          <a href="/" class="text-on-surface-variant hover:text-primary transition-colors" data-i18n="dash.viewSite">
+            View Site
+          </a>
+          <button
+            type="button"
+            data-lang-toggle
+            aria-label="Switch Language"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-200 cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[18px]">language</span>
+            <span data-lang-label>EN</span>
+          </button>
+          <form method="POST" action="/api/logout">
+            <button
+              type="submit"
+              class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-error-container/20 text-error hover:bg-error-container/40 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+              <span data-i18n="dash.logout">Logout</span>
+            </button>
+          </form>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-12">
+      <slot />
+    </main>
+  </div>
+
+  <script>
+    import { translations, translateToEn } from "../lib/i18n";
+    import type { Lang } from "../lib/i18n";
+
+    function initAutoTranslateBtn() {
+      const btn = document.getElementById("auto-translate-btn") as HTMLButtonElement | null;
+      if (!btn || btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      btn.addEventListener("click", async () => {
+        const form = btn.closest("form");
+        if (!form) return;
+
+        const labelEl = btn.querySelector<HTMLElement>("[data-i18n]");
+        const currentLang: Lang = (localStorage.getItem("lang") as Lang) || "en";
+
+        btn.disabled = true;
+        if (labelEl) {
+          labelEl.textContent = translations["dash.form.translating"][currentLang];
+        }
+
+        try {
+          const sources = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-en-target]");
+          await Promise.all(
+            Array.from(sources).map(async (src) => {
+              const targetName = src.getAttribute("data-en-target");
+              if (!targetName) return;
+              const target = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${targetName}"]`);
+              if (!target) return;
+
+              const raw = src.value.trim();
+              if (!raw) return;
+
+              if (src.getAttribute("data-translate-lines") === "true") {
+                const lines = src.value
+                  .split("\n")
+                  .map((l) => l.trim())
+                  .filter((l) => l.length > 0);
+                const translated = await Promise.all(lines.map((line) => translateToEn(line)));
+                target.value = translated.join("\n");
+              } else {
+                target.value = await translateToEn(raw);
+              }
+            }),
+          );
+        } finally {
+          btn.disabled = false;
+          const activeLang: Lang = (localStorage.getItem("lang") as Lang) || "en";
+          if (labelEl) {
+            labelEl.textContent = translations["dash.form.autoTranslate"][activeLang];
+          }
+        }
+      });
+    }
+
+    initAutoTranslateBtn();
+    document.addEventListener("astro:after-swap", initAutoTranslateBtn);
+  </script>
+</BaseLayout>

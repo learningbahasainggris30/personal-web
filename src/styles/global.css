@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ─── Light mode (default when no .dark class) ─── */
+  :root {
+    --color-surface: #f8f9fc;
+    --color-surface-dim: #d8dae0;
+    --color-surface-bright: #f8f9fc;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f2f3f7;
+    --color-surface-container: #eceff4;
+    --color-surface-container-high: #e6e9ee;
+    --color-surface-container-highest: #e1e3e8;
+    --color-on-surface: #1a1c20;
+    --color-on-surface-variant: #44474e;
+    --color-inverse-surface: #2f3036;
+    --color-inverse-on-surface: #f0f0f6;
+    --color-outline: #74777f;
+    --color-outline-variant: #c4c6cf;
+    --color-surface-tint: #005ac2;
+    --color-primary: #005ac2;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #4d8eff;
+    --color-on-primary-container: #00285d;
+    --color-inverse-primary: #adc6ff;
+    --color-secondary: #555f71;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #d3e4fe;
+    --color-on-secondary-container: #3a4a5f;
+    --color-tertiary: #8b5000;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #df7412;
+    --color-on-tertiary-container: #461f00;
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #410002;
+    --color-primary-fixed: #d8e2ff;
+    --color-primary-fixed-dim: #adc6ff;
+    --color-on-primary-fixed: #001a42;
+    --color-on-primary-fixed-variant: #004395;
+    --color-secondary-fixed: #d3e4fe;
+    --color-secondary-fixed-dim: #b7c8e1;
+    --color-on-secondary-fixed: #0b1c30;
+    --color-on-secondary-fixed-variant: #38485d;
+    --color-tertiary-fixed: #ffdcc6;
+    --color-tertiary-fixed-dim: #ffb786;
+    --color-on-tertiary-fixed: #311400;
+    --color-on-tertiary-fixed-variant: #723600;
+    --color-background: #f8f9fc;
+    --color-on-background: #1a1c20;
+    --color-surface-variant: #e1e3e8;
+
+    /* Glass panel for light mode */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.08);
+  }
+
+  /* ─── Dark mode ─── */
+  .dark {
+    --color-surface: #0b1326;
+    --color-surface-dim: #0b1326;
+    --color-surface-bright: #31394d;
+    --color-surface-container-lowest: #060e20;
+    --color-surface-container-low: #131b2e;
+    --color-surface-container: #171f33;
+    --color-surface-container-high: #222a3d;
+    --color-surface-container-highest: #2d3449;
+    --color-on-surface: #dae2fd;
+    --color-on-surface-variant: #c2c6d6;
+    --color-inverse-surface: #dae2fd;
+    --color-inverse-on-surface: #283044;
+    --color-outline: #8c909f;
+    --color-outline-variant: #424754;
+    --color-surface-tint: #adc6ff;
+    --color-primary: #adc6ff;
+    --color-on-primary: #002e6a;
+    --color-primary-container: #4d8eff;
+    --color-on-primary-container: #00285d;
+    --color-inverse-primary: #005ac2;
+    --color-secondary: #b7c8e1;
+    --color-on-secondary: #213145;
+    --color-secondary-container: #3a4a5f;
+    --color-on-secondary-container: #a9bad3;
+    --color-tertiary: #ffb786;
+    --color-on-tertiary: #502400;
+    --color-tertiary-container: #df7412;
+    --color-on-tertiary-container: #461f00;
+    --color-error: #ffb4ab;
+    --color-on-error: #690005;
+    --color-error-container: #93000a;
+    --color-on-error-container: #ffdad6;
+    --color-primary-fixed: #d8e2ff;
+    --color-primary-fixed-dim: #adc6ff;
+    --color-on-primary-fixed: #001a42;
+    --color-on-primary-fixed-variant: #004395;
+    --color-secondary-fixed: #d3e4fe;
+    --color-secondary-fixed-dim: #b7c8e1;
+    --color-on-secondary-fixed: #0b1c30;
+    --color-on-secondary-fixed-variant: #38485d;
+    --color-tertiary-fixed: #ffdcc6;
+    --color-tertiary-fixed-dim: #ffb786;
+    --color-on-tertiary-fixed: #311400;
+    --color-on-tertiary-fixed-variant: #723600;
+    --color-background: #0b1326;
+    --color-on-background: #dae2fd;
+    --color-surface-variant: #2d3449;
+
+    --glass-bg: rgba(11, 19, 38, 0.6);
+    --glass-border: transparent;
+
+    /* Remove visible borders in dark mode for a cleaner look */
+    --color-outline-variant: transparent;
+  }
+
+  body {
+    @apply bg-background text-on-background antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    @apply bg-primary-container text-on-primary-container;
+  }
+}
+
+@layer components {
+  .ambient-glow {
+    box-shadow: 0 0 40px -10px var(--color-primary);
+  }
+
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .card-shadow {
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* ─── Dark mode: remove all decorative borders for a cleaner look ─── */
+.dark *:not(.dark-border-keep) {
+  border-color: transparent !important;
+}

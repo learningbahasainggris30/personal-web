@@ -1,0 +1,63 @@
+---
+// Navbar — sticky desktop navigation, hidden on mobile (MobileNav handles that)
+---
+
+<header
+  id="navbar"
+  class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 transition-all duration-300 hidden md:block"
+>
+  <div
+    class="max-w-container-max mx-auto px-margin-mobile md:px-gutter h-16 flex items-center gap-12"
+  >
+    <nav
+      class="hidden md:flex items-center gap-6 lg:gap-8 font-label-md text-label-md ml-auto"
+    >
+      <a href="/" class="text-primary hover:text-primary transition-colors"
+        ><span data-i18n="nav.home">Home</span></a
+      >
+      <a
+        href="/about"
+        class="text-on-surface-variant hover:text-primary transition-colors"
+        ><span data-i18n="nav.about">About</span></a
+      >
+      <a
+        href="/#experience"
+        class="text-on-surface-variant hover:text-primary transition-colors"
+        ><span data-i18n="nav.experience">Experience</span></a
+      >
+      <a
+        href="/#projects"
+        class="text-on-surface-variant hover:text-primary transition-colors"
+        ><span data-i18n="nav.projects">Projects</span></a
+      >
+      <a
+        href="/contact"
+        class="text-on-surface-variant hover:text-primary transition-colors"
+        ><span data-i18n="nav.contact">Contact</span></a
+      >
+      <div class="flex items-center pl-4 border-l border-outline-variant/20">
+        <button
+          id="navbar-lang-toggle"
+          data-lang-toggle
+          aria-label="Switch Language"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-200 text-label-md cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-[18px]">language</span>
+          <span id="navbar-lang-label" data-lang-label>EN</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  window.addEventListener("scroll", () => {
+    const navbar = document.getElementById("navbar");
+    if (!navbar) return;
+    if (window.scrollY > 20) {
+      navbar.classList.add("shadow-md");
+    } else {
+      navbar.classList.remove("shadow-md");
+    }
+  });
+</script>
