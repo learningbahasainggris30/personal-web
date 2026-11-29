@@ -47,14 +47,14 @@ export async function getUser(cookies: AstroCookies) {
     cookies.set("sb-access-token", data.session.access_token, {
       path: "/",
       httpOnly: true,
-      secure: true,
+      secure: import.meta.env.PROD,
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 7, // 7 days
     });
     cookies.set("sb-refresh-token", data.session.refresh_token, {
       path: "/",
       httpOnly: true,
-      secure: true,
+      secure: import.meta.env.PROD,
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 7,
     });
